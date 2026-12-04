@@ -1,5 +1,8 @@
 {
   "deno.enable": true,
+  "deno.enablePaths": ["./typescript"],
   "editor.formatOnSave": true,
-  "editor.defaultFormatter": "denoland.vscode-deno"
+  "[typescript]": {
+    "editor.defaultFormatter": "denoland.vscode-deno"
+  }
 }
