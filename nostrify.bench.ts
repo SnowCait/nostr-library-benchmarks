@@ -1,14 +1,10 @@
 import { NSecSigner } from "jsr:@nostrify/nostrify";
 import { generateSecretKey } from "nostr-tools";
 
-Deno.bench("NSecSigner", (b) => {
-    const seckey = generateSecretKey();
+const seckey = generateSecretKey();
 
-    b.start();
-
+Deno.bench("NSecSigner", () => {
     new NSecSigner(seckey);
-
-    b.end();
 });
 
 Deno.bench("getPublicKey", async (b) => {
