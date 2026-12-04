@@ -24,7 +24,7 @@ Deno.bench("getEventHash", (b) => {
 
   b.start();
 
-  getEventHash({ kind: 1, pubkey, content: "", tags: [], created_at: 0 });
+  getEventHash({ kind: 1, pubkey, content: "", tags: [], created_at: 1 });
 
   b.end();
 });
@@ -37,7 +37,7 @@ Deno.bench("getSignature", (b) => {
     pubkey,
     content: "",
     tags: [],
-    created_at: 0,
+    created_at: 1,
   });
 
   b.start();
@@ -74,7 +74,7 @@ Deno.bench("seckeySigner.signEvent", async (b) => {
 
   b.start();
 
-  await signer.signEvent({ kind: 1, content: "", tags: [], created_at: 0 });
+  await signer.signEvent({ kind: 1, content: "", tags: [], created_at: 1 });
 
   b.end();
 });
@@ -86,7 +86,7 @@ Deno.bench("verify", async (b) => {
     kind: 1,
     content: "",
     tags: [],
-    created_at: 0,
+    created_at: 1,
   });
 
   b.start();

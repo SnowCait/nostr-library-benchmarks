@@ -3,6 +3,7 @@ import {
   EventBuilder,
   Keys,
   Kind,
+  Timestamp,
   loadWasmAsync,
   loadWasmSync,
 } from "@rust-nostr/nostr-sdk";
@@ -27,14 +28,15 @@ Deno.bench("generate", async (b) => {
   b.end();
 });
 
-Deno.bench("toEvent", async (b) => {
+Deno.bench("signWithKeys", async (b) => {
   await loadWasmAsync();
   const keys = Keys.generate();
-  const kind = new Kind(1);
 
   b.start();
 
-  new EventBuilder(kind, "").signWithKeys(keys).asJson();
+  new EventBuilder(new Kind(1), "")
+    .customCreatedAt(Timestamp.fromSecs(1))
+    .signWithKeys(keys);
 
   b.end();
 });
@@ -42,8 +44,9 @@ Deno.bench("toEvent", async (b) => {
 Deno.bench("verify", async (b) => {
   await loadWasmAsync();
   const keys = Keys.generate();
-  const kind = new Kind(1);
-  const event = new EventBuilder(kind, "").signWithKeys(keys);
+  const event = new EventBuilder(new Kind(1), "")
+    .customCreatedAt(Timestamp.fromSecs(1))
+    .signWithKeys(keys);
 
   b.start();
 
@@ -56,7 +59,7 @@ Deno.bench("verify with fromJson", async (b) => {
   await loadWasmAsync();
   const keys = Keys.generate();
   const event = finalizeEvent(
-    { kind: 1, content: "", tags: [], created_at: 0 },
+    { kind: 1, content: "", tags: [], created_at: 1 },
     hexToBytes(keys.secretKey.toHex()),
   );
 

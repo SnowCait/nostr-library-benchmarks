@@ -19,7 +19,8 @@ public class NNostrClient
         var unsignedEvent = new NostrEvent()
         {
             Kind = 1,
-            Content = ""
+            Content = "",
+            CreatedAt = DateTimeOffset.FromUnixTimeSeconds(1)
         };
         signedEvent = await unsignedEvent.ComputeIdAndSignAsync(privateKey);
     }
@@ -36,7 +37,8 @@ public class NNostrClient
         var unsignedEvent = new NostrEvent()
         {
             Kind = 1,
-            Content = ""
+            Content = "",
+            CreatedAt = DateTimeOffset.FromUnixTimeSeconds(1)
         };
         await unsignedEvent.ComputeIdAndSignAsync(privateKey);
     }
@@ -44,10 +46,6 @@ public class NNostrClient
     [Benchmark]
     public void Verify()
     {
-        if (signedEvent == null)
-        {
-            throw new Exception();
-        }
-        signedEvent.Verify();
+        signedEvent!.Verify();
     }
 }

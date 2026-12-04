@@ -6,13 +6,13 @@ import (
 	"fiatjaf.com/nostr"
 )
 
-func BenchmarkGeneratePrivateKey(b *testing.B) {
+func BenchmarkGenerate(b *testing.B) {
 	for b.Loop() {
 		nostr.Generate()
 	}
 }
 
-func BenchmarkGetPublicKey(b *testing.B) {
+func BenchmarkPublic(b *testing.B) {
 	seckey := nostr.Generate()
 
 	for b.Loop() {
@@ -26,21 +26,21 @@ func BenchmarkSign(b *testing.B) {
 	for b.Loop() {
 		ev := nostr.Event{
 			Kind:      nostr.KindTextNote,
-			Tags:      nil,
+			Tags:      nostr.Tags{},
 			Content:   "",
-			CreatedAt: 0,
+			CreatedAt: 1,
 		}
 		ev.Sign(seckey)
 	}
 }
 
-func BenchmarkVerify(b *testing.B) {
+func BenchmarkVerifySignature(b *testing.B) {
 	seckey := nostr.Generate()
 	ev := nostr.Event{
 		Kind:      nostr.KindTextNote,
-		Tags:      nil,
+		Tags:      nostr.Tags{},
 		Content:   "",
-		CreatedAt: 0,
+		CreatedAt: 1,
 	}
 	ev.Sign(seckey)
 

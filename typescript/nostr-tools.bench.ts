@@ -29,7 +29,7 @@ Deno.bench("getEventHash", (b) => {
 
   b.start();
 
-  getEventHash({ kind: 1, pubkey, content: "", tags: [], created_at: 0 });
+  getEventHash({ kind: 1, pubkey, content: "", tags: [], created_at: 1 });
 
   b.end();
 });
@@ -39,7 +39,7 @@ Deno.bench("finalizeEvent", (b) => {
 
   b.start();
 
-  finalizeEvent({ kind: 1, content: "", tags: [], created_at: 0 }, seckey);
+  finalizeEvent({ kind: 1, content: "", tags: [], created_at: 1 }, seckey);
 
   b.end();
 });
@@ -47,7 +47,7 @@ Deno.bench("finalizeEvent", (b) => {
 Deno.bench("verifyEvent", (b) => {
   const seckey = generateSecretKey();
   const event = finalizeEvent(
-    { kind: 1, content: "", tags: [], created_at: 0 },
+    { kind: 1, content: "", tags: [], created_at: 1 },
     seckey,
   );
   (event as Event)[verifiedSymbol] = undefined;
@@ -65,7 +65,7 @@ Deno.bench("serializeEvent", (b) => {
 
   b.start();
 
-  serializeEvent({ kind: 1, pubkey, content: "", tags: [], created_at: 0 });
+  serializeEvent({ kind: 1, pubkey, content: "", tags: [], created_at: 1 });
 
   b.end();
 });
@@ -73,7 +73,7 @@ Deno.bench("serializeEvent", (b) => {
 Deno.bench("JSON.stringify", (b) => {
   const seckey = generateSecretKey();
   const event = finalizeEvent(
-    { kind: 1, content: "", tags: [], created_at: 0 },
+    { kind: 1, content: "", tags: [], created_at: 1 },
     seckey,
   );
 
@@ -87,7 +87,7 @@ Deno.bench("JSON.stringify", (b) => {
 Deno.bench("JSON.parse", (b) => {
   const seckey = generateSecretKey();
   const event = finalizeEvent(
-    { kind: 1, content: "", tags: [], created_at: 0 },
+    { kind: 1, content: "", tags: [], created_at: 1 },
     seckey,
   );
   const json = JSON.stringify(event);

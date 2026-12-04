@@ -24,7 +24,7 @@ Deno.bench("signEvent", async (b) => {
 
     b.start();
 
-    await signer.signEvent({ kind: 1, content: "", tags: [], created_at: 0 }); // Internally, call finalizeEvent of nostr-tools
+    await signer.signEvent({ kind: 1, content: "", tags: [], created_at: 1 }); // Internally, call finalizeEvent of nostr-tools
 
     b.end();
 });

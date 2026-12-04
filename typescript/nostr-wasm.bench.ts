@@ -1,5 +1,4 @@
 import { initNostrWasm } from "nostr-wasm";
-import { bytesToHex } from "@noble/hashes/utils.js";
 
 Deno.bench("initNostrWasm", async () => {
   await initNostrWasm();
@@ -29,16 +28,15 @@ Deno.bench("getPublicKey", async (b) => {
 Deno.bench("finalizeEvent", async (b) => {
   const nostr = await initNostrWasm();
   const seckey = nostr.generateSecretKey();
-  const pubkey = nostr.getPublicKey(seckey);
 
   b.start();
 
-  await nostr.finalizeEvent({
+  nostr.finalizeEvent({
     kind: 1,
-    pubkey: bytesToHex(pubkey),
+    pubkey: "",
     content: "",
     tags: [],
-    created_at: 0,
+    created_at: 1,
     id: "",
     sig: "",
   }, seckey);
@@ -49,17 +47,16 @@ Deno.bench("finalizeEvent", async (b) => {
 Deno.bench("verifyEvent", async (b) => {
   const nostr = await initNostrWasm();
   const seckey = nostr.generateSecretKey();
-  const pubkey = nostr.getPublicKey(seckey);
   const event = {
     kind: 1,
-    pubkey: bytesToHex(pubkey),
+    pubkey: "",
     content: "",
     tags: [],
-    created_at: 0,
+    created_at: 1,
     id: "",
     sig: "",
   };
-  await nostr.finalizeEvent(event, seckey);
+  nostr.finalizeEvent(event, seckey);
 
   b.start();
 
