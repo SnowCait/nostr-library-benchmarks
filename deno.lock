@@ -1,57 +1,33 @@
 {
   "version": "5",
   "specifiers": {
-    "jsr:@nostrify/nostrify@*": "0.36.0",
     "jsr:@nostrify/nostrify@0.46.5": "0.46.5",
     "jsr:@nostrify/nostrify@~0.46.5": "0.46.5",
-    "jsr:@nostrify/types@0.35": "0.35.0",
     "jsr:@nostrify/types@0.36": "0.36.0",
     "jsr:@std/encoding@~0.224.1": "0.224.3",
-    "npm:@noble/hashes@*": "2.4.0",
     "npm:@noble/hashes@2.4.0": "2.4.0",
     "npm:@nostr-dev-kit/ndk@*": "3.0.3_nostr-tools@2.26.1",
-    "npm:@nostr-dev-kit/ndk@3.0.3": "3.0.3_nostr-tools@2.26.1",
     "npm:@rust-nostr/nostr@*": "0.35.1",
-    "npm:@rust-nostr/nostr@0.35.1": "0.35.1",
-    "npm:@scure/bip32@^1.4.0": "1.5.0",
-    "npm:@scure/bip39@^1.3.0": "1.4.0",
     "npm:lru-cache@^10.2.0": "10.2.0",
     "npm:nostr-tools@^2.13.0": "2.26.1_nostr-wasm@0.1.0",
     "npm:nostr-tools@^2.26.1": "2.26.1_nostr-wasm@0.1.0",
     "npm:nostr-wasm@*": "0.1.0",
     "npm:rx-nostr-crypto@*": "3.1.3",
-    "npm:rx-nostr-crypto@3.1.3": "3.1.3",
-    "npm:websocket-ts@^2.1.5": "2.3.0",
     "npm:websocket-ts@^2.2.1": "2.3.0",
     "npm:zod@^3.23.8": "3.23.8"
   },
   "jsr": {
-    "@nostrify/nostrify@0.36.0": {
-      "integrity": "f00dbff1f02a2c496c5e85eeeb7a84101b7dd874d87456449dc71b6d037e40fc",
-      "dependencies": [
-        "jsr:@nostrify/types@0.35",
-        "jsr:@std/encoding",
-        "npm:@scure/bip32",
-        "npm:@scure/bip39",
-        "npm:lru-cache",
-        "npm:websocket-ts@^2.1.5",
-        "npm:zod"
-      ]
-    },
     "@nostrify/nostrify@0.46.5": {
       "integrity": "83f20e69d11b85ae4bfa6a87f6bbcefa0ded993934388c21ed4e46039ef12029",
       "dependencies": [
         "jsr:@nostrify/nostrify@~0.46.5",
-        "jsr:@nostrify/types@0.36",
+        "jsr:@nostrify/types",
         "jsr:@std/encoding",
         "npm:lru-cache",
         "npm:nostr-tools@^2.13.0",
-        "npm:websocket-ts@^2.2.1",
+        "npm:websocket-ts",
         "npm:zod"
       ]
-    },
-    "@nostrify/types@0.35.0": {
-      "integrity": "b8d515563d467072694557d5626fa1600f74e83197eef45dd86a9a99c64f7fe6"
     },
     "@nostrify/types@0.36.0": {
       "integrity": "b3413467debcbd298d217483df4e2aae6c335a34765c90ac7811cf7c637600e7"
@@ -132,22 +108,11 @@
     "@scure/base@1.1.1": {
       "integrity": "sha512-ZxOhsSyxYwLJj3pLZCefNitxsj093tb2vq90mp2txoYeBqbcjDjqFhyM8eUjq/uFm6zJ+mUuqxlS2FkuSY1MTA=="
     },
-    "@scure/base@1.1.8": {
-      "integrity": "sha512-6CyAclxj3Nb0XT7GHK6K4zK6k2xJm6E4Ft0Ohjt4WgegiFUHEtFb2CGzmPmGBwoIhrLsqNLYfLr04Y1GePrzZg=="
-    },
     "@scure/base@1.2.6": {
       "integrity": "sha512-g/nm5FgUa//MCj1gV09zTJTaM6KBAHqLN907YVQqf7zC49+DcO4B1so4ZX07Ef10Twr6nuqYEH9GEggFXA4Fmg=="
     },
     "@scure/base@2.0.0": {
       "integrity": "sha512-3E1kpuZginKkek01ovG8krQ0Z44E3DHPjc5S2rjJw9lZn3KSQOs8S7wqikF/AH7iRanHypj85uGyxk0XAyC37w=="
-    },
-    "@scure/bip32@1.5.0": {
-      "integrity": "sha512-8EnFYkqEQdnkuGBVpCzKxyIwDCBLDVj3oiX0EKUFre/tOjL/Hqba1D6n/8RcmaQy4f95qQFrO2A8Sr6ybh4NRw==",
-      "dependencies": [
-        "@noble/curves@1.6.0",
-        "@noble/hashes@1.5.0",
-        "@scure/base@1.1.8"
-      ]
     },
     "@scure/bip32@2.0.1": {
       "integrity": "sha512-4Md1NI5BzoVP+bhyJaY3K6yMesEFzNS1sE/cP+9nuvE7p/b0kx9XbpDHHFl8dHtufcbdHRUUQdRqLIPHN/s7yA==",
@@ -155,13 +120,6 @@
         "@noble/curves@2.0.1",
         "@noble/hashes@2.0.1",
         "@scure/base@2.0.0"
-      ]
-    },
-    "@scure/bip39@1.4.0": {
-      "integrity": "sha512-BEEm6p8IueV/ZTfQLp/0vhw4NPnT9oWf5+28nvmeUICjP99f4vr2d+qc7AVGDDtwRep6ifR43Yed9ERVmiITzw==",
-      "dependencies": [
-        "@noble/hashes@1.5.0",
-        "@scure/base@1.1.8"
       ]
     },
     "@scure/bip39@2.0.1": {
@@ -363,8 +321,8 @@
         "@noble/curves@2.0.1",
         "@noble/hashes@2.0.1",
         "@scure/base@2.0.0",
-        "@scure/bip32@2.0.1",
-        "@scure/bip39@2.0.1",
+        "@scure/bip32",
+        "@scure/bip39",
         "nostr-wasm"
       ],
       "optionalPeers": [

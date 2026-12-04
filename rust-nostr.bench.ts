@@ -6,7 +6,7 @@ import {
   loadWasmSync,
 } from "npm:@rust-nostr/nostr";
 import { finalizeEvent } from "nostr-tools";
-import { hexToBytes } from "npm:@noble/hashes/utils.js";
+import { hexToBytes } from "npm:@noble/hashes@2.4.0/utils.js";
 import { Event } from "npm:@rust-nostr/nostr";
 
 Deno.bench("loadWasmSync", () => {
