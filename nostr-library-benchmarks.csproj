@@ -9,9 +9,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BenchmarkDotNet" Version="0.14.0" />
-    <PackageReference Include="NNostr.Client" Version="0.0.51" />
-    <PackageReference Include="Nostr.Client" Version="2.0.0" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageReference Include="NNostr.Client" Version="0.0.55" />
+    <PackageReference Include="Nostr.Client" Version="2.1.0" />
   </ItemGroup>
 
 </Project>
