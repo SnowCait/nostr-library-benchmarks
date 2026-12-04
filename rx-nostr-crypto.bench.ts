@@ -1,12 +1,12 @@
 import {
   getEventHash,
   getPublicKey,
+  getSignature,
   seckeySigner,
   verify,
-} from "npm:rx-nostr-crypto";
+} from "npm:@rx-nostr/crypto@3.1.6";
 import { generateSecretKey } from "nostr-tools";
 import { bytesToHex } from "npm:@noble/hashes@2.4.0/utils.js";
-import { getSignature } from "npm:rx-nostr-crypto";
 
 Deno.bench("getPublicKey", (b) => {
   const seckey = bytesToHex(generateSecretKey());
