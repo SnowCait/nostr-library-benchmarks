@@ -24,6 +24,12 @@ mod tests {
     }
 
     #[bench]
+    fn bench_keys_new(b: &mut Bencher) {
+        let secret_key = SecretKey::generate();
+        b.iter(|| Keys::new(secret_key.clone()));
+    }
+
+    #[bench]
     fn bench_finalize(b: &mut Bencher) {
         let keys = Keys::generate();
         b.iter(|| {
