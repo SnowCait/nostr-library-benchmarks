@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-nostr = "0.34.1"
+nostr = { version = "0.45.10", features = ["os-rng"] }
 
 [[bin]]
 name = "rust-nostr"
