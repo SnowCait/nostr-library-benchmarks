@@ -1,4 +1,4 @@
-import { NSecSigner } from "jsr:@nostrify/nostrify";
+import { NSecSigner } from "npm:@nostrify/nostrify@0.55.1";
 import { generateSecretKey } from "nostr-tools";
 
 const seckey = generateSecretKey();
