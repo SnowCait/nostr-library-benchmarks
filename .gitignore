@@ -486,3 +486,8 @@ $RECYCLE.BIN/
 # Added by cargo
 
 /rust/target/
+
+# Benchmark output for README injection
+/typescript/benchmark-results.txt
+/go/benchmark-results.txt
+/rust/benchmark-results.txt

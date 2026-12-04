@@ -1,4 +1,12 @@
-﻿using BenchmarkDotNet.Running;
+﻿using BenchmarkDotNet.Reports;
+using BenchmarkDotNet.Running;
 
-BenchmarkRunner.Run<NostrClient>();
-BenchmarkRunner.Run<NNostrClient>();
+var nostrClient = BenchmarkRunner.Run<NostrClient>();
+var nnostrClient = BenchmarkRunner.Run<NNostrClient>();
+
+return Succeeded(nostrClient) && Succeeded(nnostrClient) ? 0 : 1;
+
+static bool Succeeded(Summary summary) =>
+    !summary.HasCriticalValidationErrors &&
+    !summary.Reports.IsEmpty &&
+    summary.Reports.All(report => report.Success);
