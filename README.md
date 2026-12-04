@@ -1,6 +1,12 @@
 # Nostr library benchmarks
 
-Benchmark Nostr libraries' functions.
+These benchmarks measure the performance of Nostr libraries using their public APIs.
+
+The primary benchmark operations are secret key generation, public key derivation, event signing, and event verification.
+
+The measured operations may differ between libraries depending on their public APIs. Additional benchmarks measure the performance of individual APIs.
+
+Standard JavaScript APIs are also benchmarked as a reference for understanding the relative cost of Nostr-related operations.
 
 ## Benchamarks
 
