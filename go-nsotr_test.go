@@ -3,27 +3,27 @@ package main
 import (
 	"testing"
 
-	"github.com/nbd-wtf/go-nostr"
+	"fiatjaf.com/nostr"
 )
 
 func BenchmarkGeneratePrivateKey(b *testing.B) {
 	for range b.N {
-		nostr.GeneratePrivateKey()
+		nostr.Generate()
 	}
 }
 
 func BenchmarkGetPublicKey(b *testing.B) {
-	seckey := nostr.GeneratePrivateKey()
+	seckey := nostr.Generate()
 
 	b.ResetTimer()
 
 	for range b.N {
-		nostr.GetPublicKey(seckey)
+		seckey.Public()
 	}
 }
 
 func BenchmarkSign(b *testing.B) {
-	seckey := nostr.GeneratePrivateKey()
+	seckey := nostr.Generate()
 
 	b.ResetTimer()
 
@@ -39,7 +39,7 @@ func BenchmarkSign(b *testing.B) {
 }
 
 func BenchmarkVerify(b *testing.B) {
-	seckey := nostr.GeneratePrivateKey()
+	seckey := nostr.Generate()
 	ev := nostr.Event{
 		Kind:      nostr.KindTextNote,
 		Tags:      nil,
@@ -51,6 +51,6 @@ func BenchmarkVerify(b *testing.B) {
 	b.ResetTimer()
 
 	for range b.N {
-		ev.CheckSignature()
+		ev.VerifySignature()
 	}
 }
