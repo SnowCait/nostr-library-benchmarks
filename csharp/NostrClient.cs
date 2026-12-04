@@ -26,6 +26,9 @@ public class NostrClient
     }
 
     [Benchmark]
+    public NostrPublicKey DerivePublicKey() => privateKey.DerivePublicKey();
+
+    [Benchmark]
     public void Sign()
     {
         var unsignedEvent = new NostrEvent()
