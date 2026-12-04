@@ -1,13 +1,13 @@
 {
   "version": "5",
   "specifiers": {
-    "npm:@noble/hashes@2.4.0": "2.4.0",
-    "npm:@nostr-dev-kit/ndk@*": "3.0.3_nostr-tools@2.26.1",
-    "npm:@nostrify/nostrify@0.55.1": "0.55.1",
-    "npm:@rust-nostr/nostr-sdk@0.44.0": "0.44.0",
-    "npm:@rx-nostr/crypto@3.1.6": "3.1.6",
+    "npm:@noble/hashes@^2.4.0": "2.4.0",
+    "npm:@nostr-dev-kit/ndk@^3.0.3": "3.0.3_nostr-tools@2.26.1",
+    "npm:@nostrify/nostrify@~0.55.1": "0.55.1",
+    "npm:@rust-nostr/nostr-sdk@0.44": "0.44.0",
+    "npm:@rx-nostr/crypto@^3.1.6": "3.1.6",
     "npm:nostr-tools@^2.26.1": "2.26.1_nostr-wasm@0.1.0",
-    "npm:nostr-wasm@*": "0.1.0"
+    "npm:nostr-wasm@0.1": "0.1.0"
   },
   "npm": {
     "@codesandbox/nodebox@0.1.8": {
@@ -500,7 +500,13 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:nostr-tools@^2.26.1"
+      "npm:@noble/hashes@^2.4.0",
+      "npm:@nostr-dev-kit/ndk@^3.0.3",
+      "npm:@nostrify/nostrify@~0.55.1",
+      "npm:@rust-nostr/nostr-sdk@0.44",
+      "npm:@rx-nostr/crypto@^3.1.6",
+      "npm:nostr-tools@^2.26.1",
+      "npm:nostr-wasm@0.1"
     ]
   }
 }
