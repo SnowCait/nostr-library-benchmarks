@@ -18,6 +18,8 @@ deno bench
 
 If you want to run NDK benchmark, add `--allow-env` flag at your own risk.
 
+<!--- @@inject: typescript/benchmark-results.txt --->
+
 ```
     CPU | AMD EPYC 7763 64-Core Processor
 Runtime | Deno 1.46.3 (x86_64-unknown-linux-gnu)
@@ -97,6 +99,8 @@ seckeySigner.signEvent               1.9 ms         526.8 (  1.8 ms …   2.2 ms
 verify                               1.5 ms         678.1 (  1.3 ms …   2.7 ms)   1.5 ms   1.6 ms   2.7 ms
 ```
 
+<!--- @@inject-end: typescript/benchmark-results.txt --->
+
 ### Go
 
 Install [Go](https://go.dev/).
@@ -105,6 +109,8 @@ Install [Go](https://go.dev/).
 cd go
 go test -bench .
 ```
+
+<!--- @@inject: go/benchmark-results.txt --->
 
 ```
 cpu: AMD EPYC 7763 64-Core Processor                
@@ -116,6 +122,8 @@ PASS
 ok  	github.com/SnowCait/nostr-library-benchmarks	5.223s
 ```
 
+<!--- @@inject-end: go/benchmark-results.txt --->
+
 ### C#
 
 Install [.NET SDK](https://dotnet.microsoft.com/).
@@ -125,27 +133,32 @@ cd csharp
 dotnet run --configuration Release
 ```
 
+<!--- @@inject: csharp/BenchmarkDotNet.Artifacts/results/NostrClient-report-github.md --->
+
 ```
 BenchmarkDotNet v0.14.0, Ubuntu 22.04.4 LTS (Jammy Jellyfish)
 AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
 .NET SDK 8.0.401
   [Host]     : .NET 8.0.8 (8.0.824.36612), X64 RyuJIT AVX2
   DefaultJob : .NET 8.0.8 (8.0.824.36612), X64 RyuJIT AVX2
-
-
+```
 | Method           | Mean       | Error     | StdDev    |
 |----------------- |-----------:|----------:|----------:|
 | GenerateNew      |   6.056 us | 0.0345 us | 0.0306 us |
 | Sign             | 676.871 us | 1.5098 us | 1.4123 us |
 | IsSignatureValid | 269.284 us | 0.9796 us | 0.9163 us |
 
+<!--- @@inject-end: csharp/BenchmarkDotNet.Artifacts/results/NostrClient-report-github.md --->
+
+<!--- @@inject: csharp/BenchmarkDotNet.Artifacts/results/NNostrClient-report-github.md --->
 
 | Method                | Mean       | Error     | StdDev    |
 |---------------------- |-----------:|----------:|----------:|
 | Create                |   3.258 us | 0.0221 us | 0.0196 us |
 | ComputeIdAndSignAsync | 632.257 us | 1.3908 us | 1.3009 us |
 | Verify                | 268.171 us | 0.6488 us | 0.6069 us |
-```
+
+<!--- @@inject-end: csharp/BenchmarkDotNet.Artifacts/results/NNostrClient-report-github.md --->
 
 ### Rust
 
@@ -163,6 +176,8 @@ cd rust
 cargo +nightly bench
 ```
 
+<!--- @@inject: rust/benchmark-results.txt --->
+
 ```
      Running unittests rust-nostr.rs (target/release/deps/rust_nostr-7308c1fac91d5fd8)
 running 3 tests
@@ -171,6 +186,8 @@ test tests::bench_to_event ... bench:      28,504.62 ns/iter (+/- 353.35)
 test tests::bench_verify   ... bench:      37,940.99 ns/iter (+/- 345.95)
 test result: ok. 0 passed; 0 failed; 0 ignored; 3 measured; 0 filtered out; finished in 0.63s
 ```
+
+<!--- @@inject-end: rust/benchmark-results.txt --->
 
 ## Other benchmarks
 

@@ -3,11 +3,9 @@ name: Benchmark
 on:
   push:
     branches: ["main"]
-  pull_request:
-    branches: ["main"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   benchmark:
@@ -22,11 +20,17 @@ jobs:
           deno-version: v2.x
       - name: Run TypeScript benchmarks
         working-directory: typescript
-        run: deno bench --allow-env
+        env:
+          NO_COLOR: "1"
+        run: |
+          set -o pipefail
+          deno bench --allow-env | tee benchmark-results.txt
 
       - name: Run Go benchmarks
         working-directory: go
-        run: go test -bench .
+        run: |
+          set -o pipefail
+          go test -bench . | tee benchmark-results.txt
 
       - name: Run C# benchmarks
         working-directory: csharp
@@ -38,5 +42,26 @@ jobs:
           rust-src-dir: rust
       - name: Run Rust benchmarks
         working-directory: rust
-        run: cargo +nightly bench
+        env:
+          CARGO_TERM_COLOR: never
+        run: |
+          set -o pipefail
+          cargo +nightly bench | tee benchmark-results.txt
+
+      - name: Generate README benchmark results
+        run: |
+          test -s csharp/BenchmarkDotNet.Artifacts/results/NostrClient-report-github.md
+          test -s csharp/BenchmarkDotNet.Artifacts/results/NNostrClient-report-github.md
+          npx --yes inject-markdown@6.3.0 README.md
+
+      - name: Commit README benchmark results
+        run: |
+          git add -- README.md
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Update benchmark results'
+          git push origin HEAD:refs/heads/main
 
