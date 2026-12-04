@@ -12,7 +12,7 @@ Deno.bench("sign", async (b) => {
   event.kind = 1;
   event.content = "";
   event.tags = [];
-  event.created_at = 0;
+  event.created_at = 1;
   await event.sign(); // Internally, call finalizeEvent of nostr-tools
 
   b.end();
@@ -26,7 +26,7 @@ Deno.bench("verifySignature", async (b) => {
   event.kind = 1;
   event.content = "";
   event.tags = [];
-  event.created_at = 0;
+  event.created_at = 1;
   await event.sign();
 
   b.start();

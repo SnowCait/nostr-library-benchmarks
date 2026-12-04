@@ -13,7 +13,8 @@ public class NostrClient
         var unsignedEvent = new NostrEvent()
         {
             Kind = NostrKind.ShortTextNote,
-            Content = ""
+            Content = "",
+            CreatedAt = DateTime.UnixEpoch.AddSeconds(1)
         };
         signedEvent = unsignedEvent.Sign(privateKey);
     }
@@ -31,7 +32,7 @@ public class NostrClient
         {
             Kind = NostrKind.ShortTextNote,
             Content = "",
-            CreatedAt = DateTime.UtcNow
+            CreatedAt = DateTime.UnixEpoch.AddSeconds(1)
         };
         unsignedEvent.Sign(privateKey);
     }

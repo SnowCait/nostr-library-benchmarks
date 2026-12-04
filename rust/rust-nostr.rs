@@ -6,7 +6,11 @@ fn main() {}
 
 #[cfg(test)]
 mod tests {
-    use nostr::{event::{EventBuilder, FinalizeEvent, Kind}, key::Keys};
+    use nostr::{
+        event::{EventBuilder, FinalizeEvent, Kind},
+        key::Keys,
+        types::Timestamp,
+    };
     use test::Bencher;
 
     #[bench]
@@ -15,15 +19,21 @@ mod tests {
     }
 
     #[bench]
-    fn bench_to_event(b: &mut Bencher) {
+    fn bench_finalize(b: &mut Bencher) {
         let keys = Keys::generate();
-        b.iter(|| EventBuilder::new(Kind::TextNote, "").finalize(&keys));
+        b.iter(|| {
+            EventBuilder::new(Kind::TextNote, "")
+                .custom_created_at(Timestamp::from_secs(1))
+                .finalize(&keys)
+        });
     }
 
     #[bench]
     fn bench_verify(b: &mut Bencher) -> Result<(), Box<dyn std::error::Error>> {
         let keys = Keys::generate();
-        let event = EventBuilder::new(Kind::TextNote, "").finalize(&keys)?;
+        let event = EventBuilder::new(Kind::TextNote, "")
+            .custom_created_at(Timestamp::from_secs(1))
+            .finalize(&keys)?;
         b.iter(|| event.verify());
         Ok(())
     }
