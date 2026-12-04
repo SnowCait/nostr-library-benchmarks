@@ -485,4 +485,4 @@ $RECYCLE.BIN/
 
 # Added by cargo
 
-/target
+/rust/target/

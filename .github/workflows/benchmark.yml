@@ -21,17 +21,22 @@ jobs:
         with:
           deno-version: v2.x
       - name: Run TypeScript benchmarks
+        working-directory: typescript
         run: deno bench --allow-env
 
       - name: Run Go benchmarks
+        working-directory: go
         run: go test -bench .
 
       - name: Run C# benchmarks
+        working-directory: csharp
         run: dotnet run --configuration Release
 
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: nightly
+          rust-src-dir: rust
       - name: Run Rust benchmarks
+        working-directory: rust
         run: cargo +nightly bench
 

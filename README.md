@@ -12,6 +12,7 @@ Full log is
 Install [Deno](https://deno.com/).
 
 ```
+cd typescript
 deno bench
 ```
 
@@ -101,6 +102,7 @@ verify                               1.5 ms         678.1 (  1.3 ms …   2.7 ms
 Install [Go](https://go.dev/).
 
 ```
+cd go
 go test -bench .
 ```
 
@@ -119,6 +121,7 @@ ok  	github.com/SnowCait/nostr-library-benchmarks	5.223s
 Install [.NET SDK](https://dotnet.microsoft.com/).
 
 ```
+cd csharp
 dotnet run --configuration Release
 ```
 
@@ -156,6 +159,7 @@ rustup install nightly
 ```
 
 ```
+cd rust
 cargo +nightly bench
 ```
 
