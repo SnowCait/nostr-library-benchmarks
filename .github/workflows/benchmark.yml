@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  typescript:
+  benchmark:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -20,32 +20,18 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - run: deno bench --allow-env
+      - name: Run TypeScript benchmarks
+        run: deno bench --allow-env
 
-  go:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+      - name: Run Go benchmarks
+        run: go test -bench .
 
-    steps:
-      - uses: actions/checkout@v7
-      - run: go test -bench .
+      - name: Run C# benchmarks
+        run: dotnet run --configuration Release
 
-  csharp:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - uses: actions/checkout@v7
-      - run: dotnet run --configuration Release
-
-  rust:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - uses: actions/checkout@v7
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: nightly
-      - run: cargo +nightly bench
+      - name: Run Rust benchmarks
+        run: cargo +nightly bench
 
