@@ -1,4 +1,4 @@
-import NDK, { NDKEvent, NDKPrivateKeySigner } from "npm:@nostr-dev-kit/ndk";
+import NDK, { NDKEvent, NDKPrivateKeySigner } from "@nostr-dev-kit/ndk";
 import { generateSecretKey } from "nostr-tools";
 
 Deno.bench("sign", async (b) => {
