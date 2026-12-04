@@ -7,7 +7,7 @@ import (
 )
 
 func BenchmarkGeneratePrivateKey(b *testing.B) {
-	for range b.N {
+	for b.Loop() {
 		nostr.Generate()
 	}
 }
@@ -15,9 +15,7 @@ func BenchmarkGeneratePrivateKey(b *testing.B) {
 func BenchmarkGetPublicKey(b *testing.B) {
 	seckey := nostr.Generate()
 
-	b.ResetTimer()
-
-	for range b.N {
+	for b.Loop() {
 		seckey.Public()
 	}
 }
@@ -25,9 +23,7 @@ func BenchmarkGetPublicKey(b *testing.B) {
 func BenchmarkSign(b *testing.B) {
 	seckey := nostr.Generate()
 
-	b.ResetTimer()
-
-	for range b.N {
+	for b.Loop() {
 		ev := nostr.Event{
 			Kind:      nostr.KindTextNote,
 			Tags:      nil,
@@ -48,9 +44,7 @@ func BenchmarkVerify(b *testing.B) {
 	}
 	ev.Sign(seckey)
 
-	b.ResetTimer()
-
-	for range b.N {
+	for b.Loop() {
 		ev.VerifySignature()
 	}
 }
