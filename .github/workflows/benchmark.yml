@@ -3,31 +3,47 @@ name: Benchmark
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
 
 permissions:
   contents: read
 
 jobs:
-  benchmark:
+  typescript:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
       - uses: actions/checkout@v4
 
-      # TypeScript
       - uses: denoland/setup-deno@v1
         with:
           deno-version: v1.x
       - run: deno bench --allow-env
 
-      # Go
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
       - run: go test -bench .
 
-      # C#
+  csharp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
       - run: dotnet run --configuration Release
 
-      # Rust
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
           toolchain: nightly
