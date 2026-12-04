@@ -5,7 +5,7 @@ import {
   verify,
 } from "npm:rx-nostr-crypto";
 import { generateSecretKey } from "nostr-tools";
-import { bytesToHex } from "npm:@noble/hashes/utils";
+import { bytesToHex } from "npm:@noble/hashes/utils.js";
 import { getSignature } from "npm:rx-nostr-crypto";
 
 Deno.bench("getPublicKey", (b) => {

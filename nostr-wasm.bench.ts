@@ -1,5 +1,5 @@
 import { initNostrWasm } from "npm:nostr-wasm";
-import { bytesToHex } from "npm:@noble/hashes/utils";
+import { bytesToHex } from "npm:@noble/hashes/utils.js";
 
 Deno.bench("initNostrWasm", async () => {
   await initNostrWasm();

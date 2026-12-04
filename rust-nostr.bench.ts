@@ -1,11 +1,12 @@
 import {
   EventBuilder,
   Keys,
+  Kind,
   loadWasmAsync,
   loadWasmSync,
 } from "npm:@rust-nostr/nostr";
 import { finalizeEvent } from "nostr-tools";
-import { hexToBytes } from "npm:@noble/hashes/utils";
+import { hexToBytes } from "npm:@noble/hashes/utils.js";
 import { Event } from "npm:@rust-nostr/nostr";
 
 Deno.bench("loadWasmSync", () => {
@@ -29,10 +30,11 @@ Deno.bench("generate", async (b) => {
 Deno.bench("toEvent", async (b) => {
   await loadWasmAsync();
   const keys = Keys.generate();
+  const kind = new Kind(1);
 
   b.start();
 
-  new EventBuilder(1, "", []).toEvent(keys).asJson();
+  new EventBuilder(kind, "", []).toEvent(keys).asJson();
 
   b.end();
 });
@@ -40,7 +42,8 @@ Deno.bench("toEvent", async (b) => {
 Deno.bench("verify", async (b) => {
   await loadWasmAsync();
   const keys = Keys.generate();
-  const event = new EventBuilder(1, "", []).toEvent(keys);
+  const kind = new Kind(1);
+  const event = new EventBuilder(kind, "", []).toEvent(keys);
 
   b.start();
 
