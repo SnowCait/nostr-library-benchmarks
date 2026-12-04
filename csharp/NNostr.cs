@@ -46,10 +46,6 @@ public class NNostrClient
     [Benchmark]
     public void Verify()
     {
-        if (signedEvent == null)
-        {
-            throw new Exception();
-        }
-        signedEvent.Verify();
+        signedEvent!.Verify();
     }
 }
