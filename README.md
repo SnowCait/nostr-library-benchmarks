@@ -21,82 +21,82 @@ If you want to run NDK benchmark, add `--allow-env` flag at your own risk.
 <!--- @@inject: typescript/benchmark-results.txt --->
 
 ```
-    CPU | AMD EPYC 7763 64-Core Processor
-Runtime | Deno 1.46.3 (x86_64-unknown-linux-gnu)
+CPU | AMD EPYC 9V74 80-Core Processor
+Runtime | Deno 2.9.8 (x86_64-unknown-linux-gnu)
 
-file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/javascript-api.bench.ts
+file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/typescript/javascript-api.bench.ts
 
-benchmark    time/iter (avg)        iter/s      (min … max)           p75      p99     p995
------------- ----------------------------- --------------------- --------------------------
-new URL             447.8 ns     2,233,000 (429.9 ns … 676.9 ns) 444.1 ns 604.2 ns 676.9 ns
-JSON.parse           67.2 ns    14,890,000 ( 62.7 ns … 111.3 ns)  66.8 ns  88.7 ns  96.9 ns
-
-
-file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/ndk.bench.ts
-
-benchmark         time/iter (avg)        iter/s      (min … max)           p75      p99     p995
------------------ ----------------------------- --------------------- --------------------------
-sign                       2.5 ms         404.4 (  2.2 ms …   4.5 ms)   2.5 ms   4.2 ms   4.5 ms
-verifySignature            1.6 ms         612.8 (  1.5 ms …   2.7 ms)   1.6 ms   2.7 ms   2.7 ms
+| benchmark    | time/iter (avg) |        iter/s |      (min … max)      |      p75 |      p99 |     p995 |
+| ------------ | --------------- | ------------- | --------------------- | -------- | -------- | -------- |
+| new URL      |        107.0 ns |     9,347,000 | (104.2 ns … 212.4 ns) | 108.0 ns | 123.0 ns | 155.7 ns |
+| JSON.parse   |         66.5 ns |    15,040,000 | ( 64.6 ns … 110.0 ns) |  66.4 ns |  74.4 ns |  88.2 ns |
 
 
-file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/nostr-tools.bench.ts
+file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/typescript/ndk.bench.ts
 
-benchmark           time/iter (avg)        iter/s      (min … max)           p75      p99     p995
-------------------- ----------------------------- --------------------- --------------------------
-generateSecretKey            5.6 µs       179,500 (  4.7 µs …   1.0 ms)   5.4 µs  12.3 µs  15.2 µs
-getPublicKey               228.0 µs         4,386 (197.9 µs …   1.0 ms) 224.7 µs 441.0 µs 477.9 µs
-getEventHash                13.2 µs        75,980 (  7.3 µs … 168.7 µs)  13.2 µs  57.7 µs  60.4 µs
-finalizeEvent                2.3 ms         432.1 (  2.1 ms …   6.2 ms)   2.3 ms   4.5 ms   5.1 ms
-verifyEvent                  1.5 ms         655.8 (  1.4 ms …   2.9 ms)   1.5 ms   2.4 ms   2.9 ms
-serializeEvent               2.6 µs       382,800 (  1.5 µs …  49.0 µs)   2.0 µs  32.9 µs  34.7 µs
-JSON.stringify               3.6 µs       280,300 (  2.6 µs …   6.0 µs)   3.9 µs   5.6 µs   5.7 µs
-JSON.parse                   3.4 µs       293,000 (  2.5 µs …  13.1 µs)   3.8 µs   5.7 µs   6.8 µs
+| benchmark         | time/iter (avg) |        iter/s |      (min … max)      |      p75 |      p99 |     p995 |
+| ----------------- | --------------- | ------------- | --------------------- | -------- | -------- | -------- |
+| sign              |          1.1 ms |         883.0 | (915.2 µs …   7.3 ms) |   1.2 ms |   2.1 ms |   2.3 ms |
+| verifySignature   |        793.7 µs |         1,260 | (614.0 µs …   1.6 ms) | 841.7 µs |   1.5 ms |   1.5 ms |
 
 
-file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/nostr-wasm.bench.ts
+file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/typescript/nostr-tools.bench.ts
 
-benchmark           time/iter (avg)        iter/s      (min … max)           p75      p99     p995
-------------------- ----------------------------- --------------------- --------------------------
-initNostrWasm                5.5 ms         180.3 (  4.8 ms …   9.4 ms)   6.1 ms   8.4 ms   9.4 ms
-generateSecretKey            6.9 µs       145,400 (  4.9 µs …  11.0 µs)   7.6 µs  10.7 µs  11.0 µs
-getPublicKey               260.6 µs         3,837 (241.6 µs … 453.8 µs) 257.1 µs 453.8 µs 453.8 µs
-finalizeEvent              536.4 µs         1,864 (496.4 µs … 902.6 µs) 524.6 µs 902.6 µs 902.6 µs
-verifyEvent                442.0 µs         2,262 (396.3 µs … 762.6 µs) 432.0 µs 762.6 µs 762.6 µs
-
-
-file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/nostrify.bench.ts
-
-benchmark      time/iter (avg)        iter/s      (min … max)           p75      p99     p995
--------------- ----------------------------- --------------------- --------------------------
-NSecSigner             98.0 ns    10,200,000 ( 69.0 ns …  77.8 µs)  81.0 ns 350.0 ns 592.0 ns
-getPublicKey          226.9 µs         4,407 (201.3 µs …   1.0 ms) 223.9 µs 459.8 µs 495.7 µs
-signEvent               2.3 ms         427.8 (  2.1 ms …   4.4 ms)   2.3 ms   4.2 ms   4.3 ms
+| benchmark           | time/iter (avg) |        iter/s |      (min … max)      |      p75 |      p99 |     p995 |
+| ------------------- | --------------- | ------------- | --------------------- | -------- | -------- | -------- |
+| generateSecretKey   |          2.1 µs |       481,100 | (  1.8 µs …   2.2 µs) |   2.2 µs |   2.2 µs |   2.2 µs |
+| getPublicKey        |        105.2 µs |         9,508 | ( 89.5 µs … 477.9 µs) | 100.1 µs | 228.2 µs | 240.3 µs |
+| getEventHash        |          4.0 µs |       246,900 | (  3.0 µs …  97.3 µs) |   3.6 µs |  15.1 µs |  19.1 µs |
+| finalizeEvent       |        971.0 µs |         1,030 | (869.7 µs …   1.7 ms) |   1.0 ms |   1.2 ms |   1.4 ms |
+| verifyEvent         |        623.4 µs |         1,604 | (552.2 µs …   1.1 ms) | 629.9 µs | 760.8 µs | 787.8 µs |
+| serializeEvent      |        984.0 ns |     1,016,000 | (722.0 ns …  23.0 µs) | 932.0 ns |   3.1 µs |   3.5 µs |
+| JSON.stringify      |          2.0 µs |       509,700 | (981.0 ns …  17.2 µs) |   2.2 µs |   4.9 µs |   5.8 µs |
+| JSON.parse          |          1.8 µs |       568,800 | (951.0 ns …   7.3 µs) |   1.9 µs |   3.8 µs |   3.9 µs |
 
 
-file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/rust-nostr.bench.ts
+file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/typescript/nostr-wasm.bench.ts
 
-benchmark              time/iter (avg)        iter/s      (min … max)           p75      p99     p995
----------------------- ----------------------------- --------------------- --------------------------
-loadWasmSync                   82.0 ns    12,200,000 ( 69.0 ns … 128.1 µs)  80.0 ns 100.0 ns 111.0 ns
-loadWasmAsync                 147.0 ns     6,803,000 (134.2 ns … 658.7 ns) 144.5 ns 406.9 ns 472.3 ns
-generate                      277.2 µs         3,607 (264.0 µs … 863.4 µs) 275.5 µs 504.3 µs 523.8 µs
-toEvent                       168.0 µs         5,953 (155.9 µs … 705.4 µs) 170.2 µs 308.4 µs 341.9 µs
-verify                        285.2 µs         3,507 (265.6 µs … 363.6 µs) 289.7 µs 322.7 µs 351.9 µs
-verify with fromJson          368.7 µs         2,712 (335.6 µs … 882.1 µs) 365.5 µs 698.0 µs 882.1 µs
+| benchmark           | time/iter (avg) |        iter/s |      (min … max)      |      p75 |      p99 |     p995 |
+| ------------------- | --------------- | ------------- | --------------------- | -------- | -------- | -------- |
+| initNostrWasm       |          3.0 ms |         328.9 | (  2.7 ms …   9.5 ms) |   3.1 ms |   8.8 ms |   9.5 ms |
+| generateSecretKey   |          4.0 µs |       246,900 | (  3.0 µs …  19.9 µs) |   4.4 µs |   8.2 µs |  19.9 µs |
+| getPublicKey        |        214.9 µs |         4,653 | (199.8 µs … 358.2 µs) | 216.5 µs | 343.1 µs | 358.2 µs |
+| finalizeEvent       |        430.3 µs |         2,324 | (408.9 µs … 726.6 µs) | 436.0 µs | 640.8 µs | 726.6 µs |
+| verifyEvent         |        354.6 µs |         2,820 | (315.5 µs … 712.3 µs) | 353.7 µs | 616.8 µs | 712.3 µs |
 
 
-file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/rx-nostr-crypto.bench.ts
+file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/typescript/nostrify.bench.ts
 
-benchmark                   time/iter (avg)        iter/s      (min … max)           p75      p99     p995
---------------------------- ----------------------------- --------------------- --------------------------
-getPublicKey                       221.7 µs         4,511 (194.3 µs …   1.3 ms) 217.2 µs 463.8 µs 497.6 µs
-getEventHash                         9.7 µs       103,000 (  5.6 µs …  75.0 µs)  10.5 µs  27.7 µs  33.3 µs
-getSignature                         1.9 ms         518.3 (  1.8 ms …   3.5 ms)   1.9 ms   3.4 ms   3.4 ms
-seckeySigner                       209.4 µs         4,775 (192.3 µs … 589.2 µs) 208.4 µs 385.9 µs 400.0 µs
-seckeySigner.getPublicKey          722.0 ns     1,385,000 (350.0 ns …  27.3 µs) 731.0 ns   2.7 µs   3.2 µs
-seckeySigner.signEvent               1.9 ms         526.8 (  1.8 ms …   2.2 ms)   1.9 ms   2.1 ms   2.1 ms
-verify                               1.5 ms         678.1 (  1.3 ms …   2.7 ms)   1.5 ms   1.6 ms   2.7 ms
+| benchmark      | time/iter (avg) |        iter/s |      (min … max)      |      p75 |      p99 |     p995 |
+| -------------- | --------------- | ------------- | --------------------- | -------- | -------- | -------- |
+| NSecSigner     |          1.1 µs |       922,500 | (162.0 ns …   2.2 µs) |   1.6 µs |   2.2 µs |   2.2 µs |
+| getPublicKey   |        106.5 µs |         9,387 | ( 91.3 µs … 908.5 µs) | 101.5 µs | 294.5 µs | 329.9 µs |
+| signEvent      |        975.4 µs |         1,025 | (865.0 µs …   1.9 ms) | 993.3 µs |   1.6 ms |   1.8 ms |
+
+
+file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/typescript/rust-nostr.bench.ts
+
+| benchmark              | time/iter (avg) |        iter/s |      (min … max)      |      p75 |      p99 |     p995 |
+| ---------------------- | --------------- | ------------- | --------------------- | -------- | -------- | -------- |
+| loadWasmSync           |         46.0 ns |    21,740,000 | ( 40.0 ns …  26.6 µs) |  50.0 ns |  70.0 ns |  71.0 ns |
+| loadWasmAsync          |         92.2 ns |    10,840,000 | ( 81.1 ns …   1.8 µs) |  88.8 ns | 181.2 ns | 185.4 ns |
+| generate               |        114.7 µs |         8,721 | (111.7 µs … 804.1 µs) | 113.8 µs | 133.6 µs | 139.6 µs |
+| toEvent                |        252.4 µs |         3,961 | (238.0 µs … 856.6 µs) | 249.6 µs | 430.6 µs | 441.7 µs |
+| verify                 |        258.1 µs |         3,875 | (240.4 µs … 430.6 µs) | 258.8 µs | 396.4 µs | 414.4 µs |
+| verify with fromJson   |        279.3 µs |         3,581 | (258.4 µs … 497.4 µs) | 280.1 µs | 470.3 µs | 479.5 µs |
+
+
+file:///home/runner/work/nostr-library-benchmarks/nostr-library-benchmarks/typescript/rx-nostr-crypto.bench.ts
+
+| benchmark                   | time/iter (avg) |        iter/s |      (min … max)      |      p75 |      p99 |     p995 |
+| --------------------------- | --------------- | ------------- | --------------------- | -------- | -------- | -------- |
+| getPublicKey                |        109.7 µs |         9,114 | ( 97.8 µs … 407.1 µs) | 107.9 µs | 233.4 µs | 249.2 µs |
+| getEventHash                |          4.2 µs |       235,300 | (  3.2 µs …  69.4 µs) |   3.9 µs |  12.6 µs |  19.3 µs |
+| getSignature                |        928.6 µs |         1,077 | (835.2 µs …   1.7 ms) | 960.1 µs |   1.1 ms |   1.4 ms |
+| seckeySigner                |        107.2 µs |         9,328 | ( 96.6 µs … 287.5 µs) | 102.2 µs | 195.6 µs | 203.6 µs |
+| seckeySigner.getPublicKey   |        388.0 ns |     2,577,000 | (200.0 ns …  72.8 µs) | 341.0 ns |   1.6 µs |   1.9 µs |
+| seckeySigner.signEvent      |        918.5 µs |         1,089 | (822.6 µs …   1.7 ms) | 940.9 µs |   1.6 ms |   1.6 ms |
+| verify                      |        674.4 µs |         1,483 | (614.5 µs … 829.2 µs) | 684.3 µs | 801.4 µs | 820.7 µs |
 ```
 
 <!--- @@inject-end: typescript/benchmark-results.txt --->
@@ -113,13 +113,16 @@ go test -bench .
 <!--- @@inject: go/benchmark-results.txt --->
 
 ```
-cpu: AMD EPYC 7763 64-Core Processor                
-BenchmarkGeneratePrivateKey-4   	  751238	      1599 ns/op
-BenchmarkGetPublicKey-4         	   33727	     36158 ns/op
-BenchmarkSign-4                 	    4244	    274345 ns/op
-BenchmarkVerify-4               	    6632	    180577 ns/op
+goos: linux
+goarch: amd64
+pkg: github.com/SnowCait/nostr-library-benchmarks
+cpu: AMD EPYC 9V74 80-Core Processor                
+BenchmarkGeneratePrivateKey-4   	   29367	     40424 ns/op
+BenchmarkGetPublicKey-4         	   39602	     30275 ns/op
+BenchmarkSign-4                 	   12750	     94067 ns/op
+BenchmarkVerify-4               	    7358	    161931 ns/op
 PASS
-ok  	github.com/SnowCait/nostr-library-benchmarks	5.223s
+ok  	github.com/SnowCait/nostr-library-benchmarks	4.784s
 ```
 
 <!--- @@inject-end: go/benchmark-results.txt --->
@@ -136,27 +139,42 @@ dotnet run --configuration Release
 <!--- @@inject: csharp/BenchmarkDotNet.Artifacts/results/NostrClient-report-github.md --->
 
 ```
-BenchmarkDotNet v0.14.0, Ubuntu 22.04.4 LTS (Jammy Jellyfish)
-AMD EPYC 7763, 1 CPU, 4 logical and 2 physical cores
-.NET SDK 8.0.401
-  [Host]     : .NET 8.0.8 (8.0.824.36612), X64 RyuJIT AVX2
-  DefaultJob : .NET 8.0.8 (8.0.824.36612), X64 RyuJIT AVX2
+
+BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
+AMD EPYC 9V74 3.69GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 11.0.100
+  [Host]     : .NET 8.0.34 (8.0.34, 8.0.3426.52217), X64 RyuJIT x86-64-v4
+  DefaultJob : .NET 8.0.34 (8.0.34, 8.0.3426.52217), X64 RyuJIT x86-64-v4
+
+
 ```
-| Method           | Mean       | Error     | StdDev    |
-|----------------- |-----------:|----------:|----------:|
-| GenerateNew      |   6.056 us | 0.0345 us | 0.0306 us |
-| Sign             | 676.871 us | 1.5098 us | 1.4123 us |
-| IsSignatureValid | 269.284 us | 0.9796 us | 0.9163 us |
+
+| Method           |       Mean |     Error |    StdDev |
+| ---------------- | ---------: | --------: | --------: |
+| GenerateNew      |   4.476 μs | 0.0414 μs | 0.0387 μs |
+| Sign             | 588.927 μs | 0.4567 μs | 0.3813 μs |
+| IsSignatureValid | 224.403 μs | 0.3450 μs | 0.3228 μs |
 
 <!--- @@inject-end: csharp/BenchmarkDotNet.Artifacts/results/NostrClient-report-github.md --->
 
 <!--- @@inject: csharp/BenchmarkDotNet.Artifacts/results/NNostrClient-report-github.md --->
 
-| Method                | Mean       | Error     | StdDev    |
-|---------------------- |-----------:|----------:|----------:|
-| Create                |   3.258 us | 0.0221 us | 0.0196 us |
-| ComputeIdAndSignAsync | 632.257 us | 1.3908 us | 1.3009 us |
-| Verify                | 268.171 us | 0.6488 us | 0.6069 us |
+```
+
+BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
+AMD EPYC 9V74 3.69GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 11.0.100
+  [Host]     : .NET 8.0.34 (8.0.34, 8.0.3426.52217), X64 RyuJIT x86-64-v4
+  DefaultJob : .NET 8.0.34 (8.0.34, 8.0.3426.52217), X64 RyuJIT x86-64-v4
+
+
+```
+
+| Method                |       Mean |     Error |    StdDev |
+| --------------------- | ---------: | --------: | --------: |
+| Create                |   2.283 μs | 0.0090 μs | 0.0075 μs |
+| ComputeIdAndSignAsync | 566.079 μs | 0.1984 μs | 0.1656 μs |
+| Verify                | 219.498 μs | 0.1651 μs | 0.1464 μs |
 
 <!--- @@inject-end: csharp/BenchmarkDotNet.Artifacts/results/NNostrClient-report-github.md --->
 
@@ -179,12 +197,12 @@ cargo +nightly bench
 <!--- @@inject: rust/benchmark-results.txt --->
 
 ```
-     Running unittests rust-nostr.rs (target/release/deps/rust_nostr-7308c1fac91d5fd8)
 running 3 tests
-test tests::bench_generate ... bench:      48,993.31 ns/iter (+/- 539.17)
-test tests::bench_to_event ... bench:      28,504.62 ns/iter (+/- 353.35)
-test tests::bench_verify   ... bench:      37,940.99 ns/iter (+/- 345.95)
-test result: ok. 0 passed; 0 failed; 0 ignored; 3 measured; 0 filtered out; finished in 0.63s
+test tests::bench_generate ... bench:      20,572.88 ns/iter (+/- 6,852.10)
+test tests::bench_to_event ... bench:      64,911.07 ns/iter (+/- 623.41)
+test tests::bench_verify   ... bench:      40,155.20 ns/iter (+/- 431.57)
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 3 measured; 0 filtered out; finished in 1.49s
 ```
 
 <!--- @@inject-end: rust/benchmark-results.txt --->
