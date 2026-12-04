@@ -42,8 +42,6 @@ jobs:
           rust-src-dir: rust
       - name: Run Rust benchmarks
         working-directory: rust
-        env:
-          CARGO_TERM_COLOR: never
         run: |
           set -o pipefail
           cargo +nightly bench | tee benchmark-results.txt
