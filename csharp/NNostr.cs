@@ -32,6 +32,9 @@ public class NNostrClient
     }
 
     [Benchmark]
+    public ECXOnlyPubKey CreateXOnlyPubKey() => privateKey.CreateXOnlyPubKey();
+
+    [Benchmark]
     public async Task ComputeIdAndSignAsync()
     {
         var unsignedEvent = new NostrEvent()

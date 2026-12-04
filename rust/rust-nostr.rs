@@ -8,7 +8,7 @@ fn main() {}
 mod tests {
     use nostr::{
         event::{EventBuilder, FinalizeEvent, Kind},
-        key::Keys,
+        key::{Keys, SecretKey},
         types::Timestamp,
     };
     use test::Bencher;
@@ -16,6 +16,17 @@ mod tests {
     #[bench]
     fn bench_generate(b: &mut Bencher) {
         b.iter(|| Keys::generate());
+    }
+
+    #[bench]
+    fn bench_secret_key_generate(b: &mut Bencher) {
+        b.iter(SecretKey::generate);
+    }
+
+    #[bench]
+    fn bench_keys_new(b: &mut Bencher) {
+        let secret_key = SecretKey::generate();
+        b.iter(|| Keys::new(secret_key.clone()));
     }
 
     #[bench]

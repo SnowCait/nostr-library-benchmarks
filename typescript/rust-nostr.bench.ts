@@ -3,6 +3,7 @@ import {
   EventBuilder,
   Keys,
   Kind,
+  SecretKey,
   Timestamp,
   loadWasmAsync,
   loadWasmSync,
@@ -24,6 +25,27 @@ Deno.bench("generate", async (b) => {
   b.start();
 
   Keys.generate();
+
+  b.end();
+});
+
+Deno.bench("SecretKey.generate", async (b) => {
+  await loadWasmAsync();
+
+  b.start();
+
+  SecretKey.generate();
+
+  b.end();
+});
+
+Deno.bench("new Keys", async (b) => {
+  await loadWasmAsync();
+  const secretKey = SecretKey.generate();
+
+  b.start();
+
+  new Keys(secretKey);
 
   b.end();
 });
