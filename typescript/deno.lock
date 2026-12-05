@@ -1,15 +1,31 @@
 {
   "version": "5",
   "specifiers": {
+    "jsr:@innis/nostr-core@0.6": "0.6.0",
+    "npm:@noble/ciphers@2": "2.1.1",
+    "npm:@noble/curves@2": "2.4.0",
+    "npm:@noble/hashes@2": "2.4.0",
     "npm:@noble/hashes@^2.4.0": "2.4.0",
     "npm:@nostr-dev-kit/ndk@^3.0.3": "3.0.3_nostr-tools@2.26.1",
     "npm:@nostrify/nostrify@~0.55.1": "0.55.1",
     "npm:@rust-nostr/nostr-sdk@0.44": "0.44.0",
     "npm:@rx-nostr/crypto@^3.1.6": "3.1.6",
+    "npm:@scure/base@2": "2.4.0",
     "npm:applesauce-signers@^7.3.0": "7.3.0_@capacitor+core@9.0.0",
     "npm:nostr-core@^1.0.6": "1.0.6",
     "npm:nostr-tools@^2.26.1": "2.26.1_nostr-wasm@0.1.0",
     "npm:nostr-wasm@0.1": "0.1.0"
+  },
+  "jsr": {
+    "@innis/nostr-core@0.6.0": {
+      "integrity": "5118a94b5a36f50e609355f0daec9c050e9203dda6c662ef1243dac67495f802",
+      "dependencies": [
+        "npm:@noble/ciphers",
+        "npm:@noble/curves",
+        "npm:@noble/hashes@2",
+        "npm:@scure/base"
+      ]
+    }
   },
   "npm": {
     "@capacitor/core@9.0.0": {
@@ -643,6 +659,7 @@
   },
   "workspace": {
     "dependencies": [
+      "jsr:@innis/nostr-core@0.6",
       "npm:@noble/hashes@^2.4.0",
       "npm:@nostr-dev-kit/ndk@^3.0.3",
       "npm:@nostrify/nostrify@~0.55.1",
