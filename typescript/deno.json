@@ -4,6 +4,7 @@
     "@noble/hashes": "npm:@noble/hashes@^2.4.0",
     "@nostr-dev-kit/ndk": "npm:@nostr-dev-kit/ndk@^3.0.3",
     "@nostrify/nostrify": "npm:@nostrify/nostrify@^0.55.1",
+    "@nostter/nostr-verify": "npm:@nostter/nostr-verify@^1.0.0",
     "@rust-nostr/nostr-sdk": "npm:@rust-nostr/nostr-sdk@^0.44.0",
     "@rx-nostr/crypto": "npm:@rx-nostr/crypto@^3.1.6",
     "applesauce-signers": "npm:applesauce-signers@^7.3.0",

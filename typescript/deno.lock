@@ -8,6 +8,7 @@
     "npm:@noble/hashes@^2.4.0": "2.4.0",
     "npm:@nostr-dev-kit/ndk@^3.0.3": "3.0.3_nostr-tools@2.26.1",
     "npm:@nostrify/nostrify@~0.55.1": "0.55.1",
+    "npm:@nostter/nostr-verify@1": "1.0.0",
     "npm:@rust-nostr/nostr-sdk@0.44": "0.44.0",
     "npm:@rx-nostr/crypto@^3.1.6": "3.1.6",
     "npm:@scure/base@2": "2.4.0",
@@ -128,6 +129,9 @@
     },
     "@nostrify/types@0.37.0": {
       "integrity": "sha512-P0AKR+qcNeBBTA5UDnJM6SxLAQbgud2+ZcdVyheoP37XGQvi7rUncQUDKwebG+Ui5kswp/IPEmvqNtCMQpwRoA=="
+    },
+    "@nostter/nostr-verify@1.0.0": {
+      "integrity": "sha512-5LRIrNP/iBSkkPvuim4UaCiYxaTDATNd49HVT2/ACkO7RwniK06D05VSWPnUnwa1KWeEqjShj3H9Pr5/M/pSdg=="
     },
     "@open-draft/deferred-promise@2.2.0": {
       "integrity": "sha512-CecwLWx3rhxVQF6V4bAgPS5t+So2sTbPgAzafKkVizyi7tlwpcFpdFqq+wqF2OwNBmqFuu6tOyouTuxgpMfzmA=="
@@ -663,6 +667,7 @@
       "npm:@noble/hashes@^2.4.0",
       "npm:@nostr-dev-kit/ndk@^3.0.3",
       "npm:@nostrify/nostrify@~0.55.1",
+      "npm:@nostter/nostr-verify@1",
       "npm:@rust-nostr/nostr-sdk@0.44",
       "npm:@rx-nostr/crypto@^3.1.6",
       "npm:applesauce-signers@^7.3.0",
