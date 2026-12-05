@@ -22,10 +22,10 @@ cd typescript
 deno bench -P
 ```
 
-The `-P` flag grants the benchmark process file read and environment variable
-access using `typescript/deno.json`. These permissions let nostr-verify load its
-WASM file and let NDK access environment variables. Run this command only if you
-trust the benchmarks and their dependencies.
+The `-P` flag grants the benchmark process file read access using
+`typescript/deno.json` so nostr-verify can load its WASM file.
+
+If you want to run the NDK benchmark, add the `--allow-env` flag at your own risk.
 
 <!--- @@inject: typescript/benchmark-results.txt --->
 

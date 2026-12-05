@@ -1,8 +1,7 @@
 {
   "bench": {
     "permissions": {
-      "read": true,
-      "env": true
+      "read": true
     }
   },
   "imports": {
