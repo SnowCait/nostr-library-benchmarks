@@ -24,7 +24,7 @@ jobs:
           NO_COLOR: "1"
         run: |
           set -o pipefail
-          deno bench --allow-env | tee benchmark-results.txt
+          deno bench -P | tee benchmark-results.txt
 
       - name: Run Go benchmarks
         working-directory: go

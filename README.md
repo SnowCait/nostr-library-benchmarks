@@ -19,10 +19,13 @@ Install [Deno](https://deno.com/).
 
 ```
 cd typescript
-deno bench
+deno bench -P
 ```
 
-If you want to run NDK benchmark, add `--allow-env` flag at your own risk.
+The `-P` flag grants the benchmark process file read and environment variable
+access using `typescript/deno.json`. These permissions let nostr-verify load its
+WASM file and let NDK access environment variables. Run this command only if you
+trust the benchmarks and their dependencies.
 
 <!--- @@inject: typescript/benchmark-results.txt --->
 

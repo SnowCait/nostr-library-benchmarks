@@ -1,4 +1,10 @@
 {
+  "bench": {
+    "permissions": {
+      "read": true,
+      "env": true
+    }
+  },
   "imports": {
     "@innis/nostr-core": "jsr:@innis/nostr-core@^0.6.0",
     "@noble/hashes": "npm:@noble/hashes@^2.4.0",
