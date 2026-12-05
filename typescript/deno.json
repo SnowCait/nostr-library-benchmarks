@@ -6,6 +6,7 @@
     "@rust-nostr/nostr-sdk": "npm:@rust-nostr/nostr-sdk@^0.44.0",
     "@rx-nostr/crypto": "npm:@rx-nostr/crypto@^3.1.6",
     "applesauce-signers": "npm:applesauce-signers@^7.3.0",
+    "nostr-core": "npm:nostr-core@^1.0.6",
     "nostr-tools": "npm:nostr-tools@^2.26.1",
     "nostr-wasm": "npm:nostr-wasm@^0.1.0"
   }
